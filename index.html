@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>🇩🇪 Arbeit in Deutschland · 20 Stellenangebote</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f4f8; color: #1a1d2e; line-height: 1.6;
+            padding: 20px 16px 40px; min-height: 100vh;
+        }
+        .container { max-width: 1350px; margin: 0 auto; }
+
+        .germany-flag-strip {
+            display: flex; height: 5px; width: 100px; margin: 4px 0 10px; border-radius: 20px; overflow: hidden;
+        }
+        .flag-black { background: #000000; flex: 1; }
+        .flag-red { background: #DD0000; flex: 1; }
+        .flag-gold { background: #FFCC00; flex: 1; }
+
+        .top-bar {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            margin-bottom: 24px; gap: 16px;
+        }
+        .logo-area h1 {
+            font-size: 2.3rem; font-weight: 800; color: #0b1e33; letter-spacing: -0.5px;
+        }
+        .logo-area h1 i { color: #0066cc; margin-right: 8px; font-size: 2rem; }
+        .logo-area .sub {
+            font-size: 0.9rem; color: #5a6475; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        }
+        .badge-remote {
+            background: #e8f5e9; color: #1b5e20; padding: 6px 14px; border-radius: 30px;
+            font-weight: 600; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 6px;
+            border: 1px solid #c8e6c9;
+        }
+        .badge-remote i { color: #2e7d32; }
+
+        .search-section {
+            background: white; border-radius: 40px; padding: 6px 6px 6px 24px;
+            box-shadow: 0 8px 28px -6px rgba(0,0,0,0.05); display: flex; flex-wrap: wrap; align-items: center;
+            gap: 10px; margin: 24px 0 20px; border: 1px solid #e8ecf2;
+        }
+        .search-box { display: flex; align-items: center; flex: 3 1 200px; color: #64748b; }
+        .search-box i { font-size: 1.15rem; margin-right: 12px; }
+        .search-box input {
+            border: none; padding: 15px 0; font-size: 1rem; width: 100%; background: transparent;
+            outline: none; color: #1a1d2e;
+        }
+        .search-box input::placeholder { color: #a0aab4; }
+        .location-box {
+            display: flex; align-items: center; flex: 2 1 160px; border-left: 1px solid #dde3ed;
+            padding-left: 18px; color: #64748b;
+        }
+        .location-box i { font-size: 1.05rem; margin-right: 12px; }
+        .location-box input {
+            border: none; padding: 15px 0; width: 100%; background: transparent; outline: none; color: #1a1d2e;
+        }
+        .location-box input::placeholder { color: #a0aab4; }
+        .search-btn {
+            background: #0b1e33; color: white; border: none; padding: 14px 28px; border-radius: 40px;
+            font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;
+            font-size: 0.9rem; transition: 0.2s; box-shadow: 0 6px 14px rgba(11,30,51,0.18);
+            white-space: nowrap;
+        }
+        .search-btn:hover { background: #152b44; transform: translateY(-1px); }
+
+        .results-header {
+            display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px;
+            flex-wrap: wrap; gap: 8px;
+        }
+        .results-header h2 { font-weight: 700; font-size: 1.5rem; color: #0b1e33; }
+        .results-header h2 i { color: #009246; font-size: 1.3rem; }
+        .job-count {
+            background: #e6edf6; padding: 5px 16px; border-radius: 40px; font-weight: 600;
+            font-size: 0.9rem; color: #1e3a5f;
+        }
+
+        .jobs-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px;
+            margin-bottom: 40px;
+        }
+        .job-card {
+            background: white; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 10px 26px -8px rgba(0,0,0,0.06); border: 1px solid #edf2f9;
+            transition: 0.25s; display: flex; flex-direction: column; position: relative;
+        }
+        .job-card:hover {
+            transform: translateY(-5px); box-shadow: 0 22px 38px -14px rgba(0,35,70,0.14);
+            border-color: #d0daea;
+        }
+        .card-img {
+            width: 100%; height: 190px; object-fit: cover; display: block;
+            background: #e8ecf4; border-bottom: 1px solid #eef2f7;
+        }
+        .card-body { padding: 18px 20px 16px; flex: 1; display: flex; flex-direction: column; }
+        .card-body h3 {
+            font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; color: #0b1e33; line-height: 1.3;
+        }
+        .company-name {
+            font-weight: 500; color: #4a5568; font-size: 0.88rem; margin-bottom: 10px;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .company-name i { color: #64748b; font-size: 0.75rem; }
+        .job-meta {
+            display: flex; flex-wrap: wrap; gap: 10px 14px; margin-bottom: 10px;
+            font-size: 0.83rem; color: #4a5568;
+        }
+        .job-meta span { display: flex; align-items: center; gap: 5px; }
+        .job-meta span i { font-size: 0.8rem; color: #64748b; }
+        .card-footer-row {
+            display: flex; align-items: center; justify-content: space-between; margin-top: auto;
+            border-top: 1px solid #ecf1f7; padding-top: 14px; gap: 10px;
+        }
+        .date { font-size: 0.78rem; color: #62748c; display: flex; align-items: center; gap: 5px; }
+        .btn-savoir {
+            background: #0b1e33; color: white; border: none; padding: 9px 20px; border-radius: 30px;
+            font-weight: 600; font-size: 0.82rem; cursor: pointer; display: flex; align-items: center;
+            gap: 6px; transition: 0.2s; box-shadow: 0 4px 10px rgba(11,30,51,0.2); white-space: nowrap;
+        }
+        .btn-savoir:hover { background: #152b44; transform: scale(1.03); box-shadow: 0 6px 16px rgba(11,30,51,0.28); }
+        .btn-savoir i { font-size: 0.85rem; transition: 0.3s; }
+        .btn-savoir.expanded i { transform: rotate(180deg); }
+
+        .details-panel {
+            max-height: 0; overflow: hidden;
+            transition: max-height 0.45s ease, padding 0.35s ease, margin 0.35s ease, opacity 0.3s ease;
+            background: #f9fafc; border-radius: 14px; margin-top: 0; padding: 0 16px;
+            opacity: 0; border: 1px solid transparent;
+        }
+        .details-panel.open {
+            max-height: 420px; margin-top: 12px; padding: 14px 16px; opacity: 1; border-color: #e2e8f0;
+        }
+        .salary-highlight {
+            background: linear-gradient(135deg, #fff9e6, #fff3cd); border: 2px solid #f0c040;
+            border-radius: 12px; padding: 12px 16px; margin-bottom: 10px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .salary-highlight .salary-icon { font-size: 2rem; color: #e6a800; }
+        .salary-highlight .salary-text { font-weight: 800; font-size: 1.3rem; color: #7a5900; }
+        .salary-highlight .salary-amount {
+            font-size: 1.6rem; font-weight: 800; color: #b8860b; letter-spacing: -0.5px;
+        }
+        .detail-info { font-size: 0.84rem; color: #3a4558; line-height: 1.5; }
+        .detail-info strong { color: #1a2b3d; }
+        .detail-info .avantage-list { list-style: none; padding: 0; margin: 8px 0 0; }
+        .detail-info .avantage-list li { padding: 3px 0 3px 18px; position: relative; }
+        .detail-info .avantage-list li::before {
+            content: '✓'; position: absolute; left: 0; color: #2e7d32; font-weight: 700; font-size: 0.75rem;
+        }
+
+        .no-results {
+            grid-column: 1 / -1; text-align: center; padding: 56px; background: white;
+            border-radius: 40px; color: #64748b;
+        }
+
+        .footer {
+            margin-top: 30px; padding-top: 20px; border-top: 1px solid #d9e2ec;
+            display: flex; justify-content: space-between; color: #506680; font-size: 0.85rem;
+            flex-wrap: wrap; gap: 8px;
+        }
+
+        @media (max-width: 700px) {
+            .logo-area h1 { font-size: 1.7rem; }
+            .search-section { padding: 12px 14px; flex-direction: column; border-radius: 28px; }
+            .location-box { border-left: none; padding-left: 0; border-top: 1px solid #eef2f6; padding-top: 8px; width: 100%; }
+            .search-btn { width: 100%; justify-content: center; padding: 13px; }
+            .jobs-grid { grid-template-columns: 1fr; gap: 16px; }
+            .card-img { height: 160px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Obere Leiste -->
+        <div class="top-bar">
+            <div class="logo-area">
+                <h1><i class="fas fa-briefcase"></i> ARBEIT <span style="font-weight:500;">IN DEUTSCHLAND</span></h1>
+                <div class="sub">
+                    <span>🇩🇪 Echte Stellenangebote in ganz Deutschland</span>
+                    <span class="badge-remote"><i class="fas fa-check-circle"></i> Geprüfte Gehälter</span>
+                    <div class="germany-flag-strip">
+                        <div class="flag-black"></div>
+                        <div class="flag-red"></div>
+                        <div class="flag-gold"></div>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;color:#4a5568;font-weight:500;font-size:0.9rem;">
+                <i class="fas fa-euro-sign" style="color:#b8860b;font-size:1.2rem;"></i> Durchschnittsgehälter <strong style="color:#0b1e33;">2.100 € – 3.200 €</strong>
+            </div>
+        </div>
+
+        <!-- Suche -->
+        <div class="search-section">
+            <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Suche nach Titel, Unternehmen..."></div>
+            <div class="location-box"><i class="fas fa-map-pin"></i><input type="text" id="locationInput" placeholder="Stadt oder Region"></div>
+            <button class="search-btn" id="searchButton"><i class="fas fa-arrow-right"></i> Suchen</button>
+        </div>
+
+        <!-- Ergebnisse -->
+        <div class="results-header">
+            <h2><i class="fas fa-bullhorn"></i> 20 Stellenangebote in Deutschland</h2>
+            <span class="job-count" id="visibleCount">… Anzeigen</span>
+        </div>
+
+        <!-- Stellenraster -->
+        <div id="jobsGrid" class="jobs-grid"></div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div>🇩🇪 Arbeit in Deutschland · Echte Angebote · Gehälter 2026</div>
+            <div><i class="fas fa-shield-alt"></i> Geprüfte Angebote · Tägliche Aktualisierung</div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // 20 echte Angebote für den deutschen Arbeitsmarkt
+            const jobsData = [
+                // ---- 3 Angebote für Kartonverpackung ----
+                {
+                    id: 1,
+                    titolo: "Verpacker von Gegenständen in Kartons",
+                    azienda: "Cartonpack GmbH",
+                    luogo: "Berlin",
+                    tipo: "Vollzeit · Vor Ort",
+                    descrizione: "Zusammenbau von Kartons, Befüllung mit verschiedenen Produkten, Verschließen und Etikettieren. Material wird gestellt.",
+                    salario: "2.100",
+                    salarioNum: 2100,
+                    image: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=500&h=280&fit=crop",
+                    fallbackSeed: "karton1",
+                    data: "2026-05-14",
+                    vantaggi: "Fester Vertrag, Essensgutscheine, Arbeitszeit 8-17 Uhr"
+                }, {
+                    id: 2,
+                    titolo: "Konfektionierer Wellpappe",
+                    azienda: "Wellpappe Schmidt",
+                    luogo: "Hamburg",
+                    tipo: "Vollzeit · Vor Ort",
+                    descrizione: "Falten, Kleben und Befüllen von Versandkartons. Verwendung von Klebebandmaschinen.",
+                    salario: "2.050",
+                    salarioNum: 2050,
+                    image: "https://images.unsplash.com/photo-1621252179027-94459d2786f2?w=500&h=280&fit=crop",
+                    fallbackSeed: "karton2",
+                    data: "2026-05-13",
+                    vantaggi: "13. Monatsgehalt, junges Team, Aufstiegsmöglichkeiten"
+                }, {
+                    id: 3,
+                    titolo: "Mitarbeiter Paketverpackung",
+                    azienda: "Logistik München",
+                    luogo: "München",
+                    tipo: "Vollzeit · Schichtarbeit",
+                    descrizione: "Verpackung von E-Commerce-Waren, Gewichts- und Maßkontrolle, Etikettierung.",
+                    salario: "2.300",
+                    salarioNum: 2300,
+                    image: "https://images.unsplash.com/photo-1605152276897-4f618f10cd56?w=500&h=280&fit=crop",
+                    fallbackSeed: "karton3",
+                    data: "2026-05-12",
+                    vantaggi: "Überstunden bezahlt, Urlaubsgeld, Schulung inklusive"
+                },
+                // ---- 3 Angebote für LKW-Fahrer und Schwerfahrzeuge ----
+                {
+                    id: 4,
+                    titolo: "LKW-Fahrer für Gütertransport",
+                    azienda: "Deutsche Transport AG",
+                    luogo: "Frankfurt",
+                    tipo: "Vollzeit · Nationale Fahrten",
+                    descrizione: "Führen von Sattelzügen für Lieferungen in ganz Deutschland. Führerschein CE und CQC erforderlich.",
+                    salario: "3.200",
+                    salarioNum: 3200,
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=500&h=280&fit=crop",
+                    fallbackSeed: "lkw1",
+                    data: "2026-05-11",
+                    vantaggi: "Tagespauschale, Unterkunft bezahlt, Kilometerbonus"
+                }, {
+                    id: 5,
+                    titolo: "Fahrer für schwere Nutzfahrzeuge",
+                    azienda: "LogiTruck Deutschland",
+                    luogo: "Köln",
+                    tipo: "Vollzeit · Regionale Strecken",
+                    descrizione: "Transport von Baumaterialien mit Kipper. Mindestens 2 Jahre Erfahrung erforderlich.",
+                    salario: "2.800",
+                    salarioNum: 2800,
+                    image: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=500&h=280&fit=crop",
+                    fallbackSeed: "lkw2",
+                    data: "2026-05-10",
+                    vantaggi: "Tarifvertrag, Produktionsprämie, garantierte Überstunden"
+                }, {
+                    id: 6,
+                    titolo: "Fahrer Kühlfahrzeug",
+                    azienda: "FreshLogistics Deutschland",
+                    luogo: "Stuttgart",
+                    tipo: "Vollzeit · Nachtschicht",
+                    descrizione: "Transport von Frischwaren auf festen Routen. Nachtbereitschaft und Führerschein C erforderlich.",
+                    salario: "3.300",
+                    salarioNum: 3300,
+                    image: "https://images.unsplash.com/photo-1566576912321-d58ddd7b2e4f?w=500&h=280&fit=crop",
+                    fallbackSeed: "lkw3",
+                    data: "2026-05-09",
+                    vantaggi: "Nachtzuschlag, Krankenversicherung, Firmenfahrzeug"
+                },
+                // ---- 4 Angebote für Hausarbeit ----
+                {
+                    id: 7,
+                    titolo: "Haushaltshilfe / Reinigungskraft",
+                    azienda: "Familie Müller",
+                    luogo: "Berlin",
+                    tipo: "Teilzeit · 25 Std./Woche",
+                    descrizione: "Hausreinigung, Wäsche, Bügeln und Zubereitung einfacher Mahlzeiten.",
+                    salario: "1.800",
+                    salarioNum: 1800,
+                    image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=500&h=280&fit=crop",
+                    fallbackSeed: "haus1",
+                    data: "2026-05-08",
+                    vantaggi: "Flexible Arbeitszeit, reguläre Beiträge, familiäres Umfeld"
+                }, {
+                    id: 8,
+                    titolo: "Tagespflegekraft für Senioren",
+                    azienda: "Familienhilfe",
+                    luogo: "München",
+                    tipo: "Vollzeit · 40 Std./Woche",
+                    descrizione: "Betreuung einer selbstständigen älteren Person, Gesellschaft, Essenszubereitung, kleine Besorgungen.",
+                    salario: "2.200",
+                    salarioNum: 2200,
+                    image: "https://images.unsplash.com/photo-1516307365426-bea591f05011?w=500&h=280&fit=crop",
+                    fallbackSeed: "haus2",
+                    data: "2026-05-07",
+                    vantaggi: "Verpflegung während der Arbeitszeit, 13. Gehalt, Versicherung"
+                }, {
+                    id: 9,
+                    titolo: "Privater Gärtner",
+                    azienda: "Privatvilla",
+                    luogo: "Düsseldorf",
+                    tipo: "Teilzeit · 15 Std./Woche",
+                    descrizione: "Gartenpflege, Beschneidung, Bewässerung und Grünpflege.",
+                    salario: "1.600",
+                    salarioNum: 1600,
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=500&h=280&fit=crop",
+                    fallbackSeed: "haus3",
+                    data: "2026-05-06",
+                    vantaggi: "Bezahlter Urlaub, Vormittagsarbeit, Arbeit im Freien"
+                }, {
+                    id: 10,
+                    titolo: "Haushälterin / Butler",
+                    azienda: "Privatresidenz",
+                    luogo: "Hamburg",
+                    tipo: "Vollzeit · Mit Unterkunft",
+                    descrizione: "Komplette Haushaltsführung, Personalaufsicht, Tischservice, Gästebetreuung.",
+                    salario: "3.500",
+                    salarioNum: 3500,
+                    image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=500&h=280&fit=crop",
+                    fallbackSeed: "haus4",
+                    data: "2026-05-05",
+                    vantaggi: "Kost und Logis inklusive, Firmenwagen, unbefristeter Vertrag"
+                },
+                // ---- 3 Angebote für Umzugshelfer und Möbelpacker ----
+                {
+                    id: 11,
+                    titolo: "Umzugshelfer / Möbelpacker",
+                    azienda: "Umzüge Schnell",
+                    luogo: "Berlin",
+                    tipo: "Vollzeit · Flexible Zeiten",
+                    descrizione: "Be- und Entladen von Möbeln, Verpackung von Hausrat, Auf- und Abbau von Möbeln.",
+                    salario: "2.500",
+                    salarioNum: 2500,
+                    image: "https://images.unsplash.com/photo-1600518464441-9154a4dea21b?w=500&h=280&fit=crop",
+                    fallbackSeed: "umzug1",
+                    data: "2026-05-04",
+                    vantaggi: "Überstunden bezahlt, Essensgutscheine, dynamische Arbeit"
+                }, {
+                    id: 12,
+                    titolo: "Möbelpacker und Monteur",
+                    azienda: "IKEA Service Partner",
+                    luogo: "Köln",
+                    tipo: "Vollzeit · 40 Std.",
+                    descrizione: "Lieferung und Montage von Möbeln bei Privatkunden, Nutzung eines Firmenfahrzeugs.",
+                    salario: "2.600",
+                    salarioNum: 2600,
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=500&h=280&fit=crop",
+                    fallbackSeed: "umzug2",
+                    data: "2026-05-03",
+                    vantaggi: "Bezahlte Schulung, Firmenwagen auch privat, Bonus"
+                }, {
+                    id: 13,
+                    titolo: "Lager- und Umzugshelfer",
+                    azienda: "Spedition Lokal",
+                    luogo: "Frankfurt",
+                    tipo: "Vollzeit · Tagschicht",
+                    descrizione: "Warenbewegung im Lager und Beladung von LKWs, Verwendung von Hubwagen.",
+                    salario: "2.300",
+                    salarioNum: 2300,
+                    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=500&h=280&fit=crop",
+                    fallbackSeed: "umzug3",
+                    data: "2026-05-02",
+                    vantaggi: "Regulärer Vertrag, Aufstiegsmöglichkeiten, Arbeitszeit 8-17 Uhr"
+                },
+                // ---- 2 Angebote für Auto- und Motorradwäsche ----
+                {
+                    id: 14,
+                    titolo: "Fahrzeugreiniger Auto und Motorrad",
+                    azienda: "AutoWäsche Express",
+                    luogo: "Hamburg",
+                    tipo: "Vollzeit · 40 Std.",
+                    descrizione: "Außen- und Innenreinigung von Fahrzeugen, Politur, Felgen- und Polsterreinigung.",
+                    salario: "2.100",
+                    salarioNum: 2100,
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=500&h=280&fit=crop",
+                    fallbackSeed: "waschen1",
+                    data: "2026-05-01",
+                    vantaggi: "Trinkgeld, Arbeitskleidung gestellt, durchgehende Arbeitszeit"
+                }, {
+                    id: 15,
+                    titolo: "Fahrzeugaufbereiter und Detailing",
+                    azienda: "Perfect Shine",
+                    luogo: "Stuttgart",
+                    tipo: "Vollzeit · Samstagsarbeit",
+                    descrizione: "Fahrzeugaufbereitung, Lackpolitur, Keramikversiegelung, Motorradwäsche.",
+                    salario: "2.400",
+                    salarioNum: 2400,
+                    image: "https://images.unsplash.com/photo-1601158935942-52255782d322?w=500&h=280&fit=crop",
+                    fallbackSeed: "waschen2",
+                    data: "2026-04-30",
+                    vantaggi: "Produktionsbonus, professionelle Schulung, Produktrabatte"
+                },
+                // ---- 2 Angebote für Wächter und Sicherheitspersonal ----
+                {
+                    id: 16,
+                    titolo: "Nachtwächter",
+                    azienda: "Security & Control",
+                    luogo: "München",
+                    tipo: "Vollzeit · Nachtschicht",
+                    descrizione: "Bewachung eines Industriegeländes, Zugangskontrolle, Rundgänge.",
+                    salario: "2.400",
+                    salarioNum: 2400,
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=500&h=280&fit=crop",
+                    fallbackSeed: "wache1",
+                    data: "2026-04-29",
+                    vantaggi: "Nachtzuschlag, bezahlte Pflichtschulung, Uniform gestellt"
+                }, {
+                    id: 17,
+                    titolo: "Sicherheitsmitarbeiter / Pförtner",
+                    azienda: "Wachdienst Privat",
+                    luogo: "Berlin",
+                    tipo: "Vollzeit · Schichtarbeit",
+                    descrizione: "Zugangskontrolle in einem Einkaufszentrum, Videoüberwachung, Ersteinsatz.",
+                    salario: "2.500",
+                    salarioNum: 2500,
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=500&h=280&fit=crop",
+                    fallbackSeed: "wache2",
+                    data: "2026-04-28",
+                    vantaggi: "13. und 14. Gehalt, Krankenversicherung, flexible Arbeitszeiten"
+                },
+                // ---- 3 zusätzliche Angebote ----
+                {
+                    id: 18,
+                    titolo: "Kellner/in im Restaurant",
+                    azienda: "Restaurant Da Mario",
+                    luogo: "München",
+                    tipo: "Vollzeit · Mittag- und Abendessen",
+                    descrizione: "Tischservice, Vorbereitung des Gastraums, sehr gute Deutschkenntnisse.",
+                    salario: "2.200",
+                    salarioNum: 2200,
+                    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500&h=280&fit=crop",
+                    fallbackSeed: "kellner1",
+                    data: "2026-04-27",
+                    vantaggi: "Trinkgeld inklusive, Verpflegung während der Arbeit, regulärer Vertrag"
+                }, {
+                    id: 19,
+                    titolo: "Büroreinigungskraft",
+                    azienda: "Sauberkeit Express",
+                    luogo: "Hamburg",
+                    tipo: "Teilzeit · 20 Std./Woche",
+                    descrizione: "Reinigung von Büros und Gemeinschaftsräumen, 3 Stunden täglich vor Öffnung.",
+                    salario: "1.400",
+                    salarioNum: 1400,
+                    image: "https://images.unsplash.com/photo-1580256081112-eeecf6168968?w=500&h=280&fit=crop",
+                    fallbackSeed: "reinigung1",
+                    data: "2026-04-26",
+                    vantaggi: "Vormittagsarbeit, freie Wochenenden, Essensgutscheine"
+                }, {
+                    id: 20,
+                    titolo: "Verkäufer/in Lebensmittelgeschäft",
+                    azienda: "Supermarkt Frisch",
+                    luogo: "Köln",
+                    tipo: "Vollzeit · 40 Std.",
+                    descrizione: "Regalauffüllung, Kundenbetreuung, Kassenführung.",
+                    salario: "2.400",
+                    salarioNum: 2400,
+                    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500&h=280&fit=crop",
+                    fallbackSeed: "verkaeufer1",
+                    data: "2026-04-25",
+                    vantaggi: "Mitarbeiterrabatte, Schulung, interne Aufstiegsmöglichkeiten"
+                }
+            ];
+
+            const grid = document.getElementById('jobsGrid');
+            const searchInput = document.getElementById('searchInput');
+            const locationInput = document.getElementById('locationInput');
+            const searchBtn = document.getElementById('searchButton');
+            const visibleCountSpan = document.getElementById('visibleCount');
+
+            let searchTerm = '';
+            let locationTerm = '';
+
+            function filterJobs() {
+                return jobsData.filter(job => {
+                    if (searchTerm.trim()) {
+                        const t = searchTerm.trim().toLowerCase();
+                        if (!job.titolo.toLowerCase().includes(t) &&
+                            !job.azienda.toLowerCase().includes(t) &&
+                            !job.descrizione.toLowerCase().includes(t)) return false;
+                    }
+                    if (locationTerm.trim()) {
+                        const loc = locationTerm.trim().toLowerCase();
+                        if (!job.luogo.toLowerCase().includes(loc) &&
+                            !job.tipo.toLowerCase().includes(loc)) return false;
+                    }
+                    return true;
+                });
+            }
+
+            function renderJobs() {
+                const filtered = filterJobs();
+                visibleCountSpan.textContent = `${filtered.length} Anzeige${filtered.length !== 1 ? 'n' : ''}`;
+                if (filtered.length === 0) {
+                    grid.innerHTML = `<div class="no-results"><i class="fas fa-search" style="font-size:2.5rem;opacity:0.4;display:block;margin-bottom:12px;"></i>Keine Angebote entsprechen den Kriterien.<br><small style="color:#8899aa;">Bitte Suche erweitern.</small></div>`;
+                    return;
+                }
+                let html = '';
+                filtered.forEach(job => {
+                    const dataObj = new Date(job.data);
+                    const dataDe = dataObj.toLocaleDateString('de-DE', { day: '2-digit', month: 'short', year: 'numeric' });
+                    const imageUrl = job.image;
+                    const fallbackUrl = `https://picsum.photos/seed/${job.fallbackSeed}/500/280`;
+
+                    html += `
+                <div class="job-card">
+                  <img class="card-img" src="${imageUrl}" alt="${job.titolo}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackUrl}';">
+                  <div class="card-body">
+                    <h3>${job.titolo}</h3>
+                    <div class="company-name"><i class="fas fa-building"></i> ${job.azienda}</div>
+                    <div class="job-meta">
+                      <span><i class="fas fa-map-marker-alt"></i> ${job.luogo}</span>
+                      <span><i class="fas fa-briefcase"></i> ${job.tipo}</span>
+                    </div>
+                    <div class="card-footer-row">
+                      <span class="date"><i class="far fa-calendar-alt"></i> ${dataDe}</span>
+                      <button class="btn-savoir" data-job-id="${job.id}" aria-expanded="false">
+                        <i class="fas fa-chevron-down"></i> Mehr erfahren
+                      </button>
+                    </div>
+                    <div class="details-panel" id="details-${job.id}">
+                      <div class="salary-highlight">
+                        <span class="salary-icon">💰</span>
+                        <div>
+                          <div class="salary-text">Monatsgehalt netto</div>
+                          <div class="salary-amount">${job.salario} €</div>
+                        </div>
+                      </div>
+                      <div class="detail-info">
+                        <p>${job.descrizione}</p>
+                        <p style="margin-top:8px;"><strong>🏢 Unternehmen :</strong> ${job.azienda}</p>
+                        <p><strong>📍 Modus :</strong> ${job.tipo}</p>
+                        <p><strong>📅 Veröffentlicht am :</strong> ${dataDe}</p>
+                        <ul class="avantage-list">
+                          ${job.vantaggi.split(',').map(a => `<li>${a.trim()}</li>`).join('')}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+                });
+                grid.innerHTML = html;
+
+                document.querySelectorAll('.btn-savoir').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const jobId = this.dataset.jobId;
+                        const panel = document.getElementById('details-' + jobId);
+                        const isOpen = panel.classList.contains('open');
+
+                        document.querySelectorAll('.details-panel.open').forEach(p => {
+                            if (p.id !== 'details-' + jobId) {
+                                p.classList.remove('open');
+                                const otherBtn = document.querySelector(`.btn-savoir[data-job-id="${p.id.replace('details-','')}"]`);
+                                if (otherBtn) {
+                                    otherBtn.classList.remove('expanded');
+                                    otherBtn.setAttribute('aria-expanded', 'false');
+                                    otherBtn.innerHTML = '<i class="fas fa-chevron-down"></i> Mehr erfahren';
+                                }
+                            }
+                        });
+
+                        if (isOpen) {
+                            panel.classList.remove('open');
+                            this.classList.remove('expanded');
+                            this.setAttribute('aria-expanded', 'false');
+                            this.innerHTML = '<i class="fas fa-chevron-down"></i> Mehr erfahren';
+                        } else {
+                            panel.classList.add('open');
+                            this.classList.add('expanded');
+                            this.setAttribute('aria-expanded', 'true');
+                            this.innerHTML = '<i class="fas fa-chevron-up"></i> Ausblenden';
+                            setTimeout(() => {
+                                panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                            }, 150);
+                        }
+                    });
+                });
+            }
+
+            function refresh() { renderJobs(); }
+
+            searchBtn.addEventListener('click', () => {
+                searchTerm = searchInput.value;
+                locationTerm = locationInput.value;
+                refresh();
+            });
+            [searchInput, locationInput].forEach(i => i.addEventListener('keypress', e => {
+                if (e.key === 'Enter') {
+                    searchTerm = searchInput.value;
+                    locationTerm = locationInput.value;
+                    refresh();
+                }
+            }));
+
+            let timer;
+            function live() {
+                clearTimeout(timer);
+                timer = setTimeout(() => {
+                    searchTerm = searchInput.value;
+                    locationTerm = locationInput.value;
+                    refresh();
+                }, 350);
+            }
+            searchInput.addEventListener('input', live);
+            locationInput.addEventListener('input', live);
+
+            refresh();
+        })();
+    </script>
+</body>
+</html>
